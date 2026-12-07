@@ -703,6 +703,22 @@
   </style>
 </head>
 <body>
+	<script>
+  window.addEventListener('DOMContentLoaded', () => {
+    const moveNow = confirm(
+      "⚠️ APP LINK UPDATED\n\n" +
+      "Olympuz Fitness Gym has moved to a new permanent address:\n" +
+      "https://workers.dev" +
+      "• Click OK to go to the new app now.\n" +
+      "• Click Cancel to stay on this old version and back up your saved records."
+    );
+
+    if (moveNow) {
+      window.location.replace("https://olympuz.pwapp.workers.dev/");
+    }
+  });
+</script>
+
 <!-- In-App Browser Warning Banner -->
 <style>
   #inapp-browser-banner {
