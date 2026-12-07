@@ -1847,6 +1847,40 @@
 </div>
 
 <script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const NEW_URL = "https://workers.dev";
+
+    function promptRedirect(e) {
+      if (e) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+      }
+
+      const goNew = confirm(
+        "⚠️ NEW APP VERSION AVAILABLE\n\n" +
+        "This temporary link is deprecated. Please install the official Olympuz Fitness Gym app from our new permanent address:\n" +
+        NEW_URL + "\n\n" +
+        "• Click OK to go to the new version and install.\n" +
+        "• Click Cancel to stay here and back up your saved records."
+      );
+
+      if (goNew) {
+        window.location.replace(NEW_URL);
+      }
+    }
+
+    // Intercept any click on the "📲 Install" button before the old PWA script runs
+    document.addEventListener('click', (e) => {
+      const btn = e.target.closest('button, a, [role="button"]');
+      if (btn && btn.textContent.includes('Install')) {
+        promptRedirect(e);
+      }
+    }, true);
+  });
+</script>
+
+
+<script>
   (function () {
     var openBtn = document.getElementById('openSparkModalBtn');
     var closeBtn = document.getElementById('closeSparkModalBtn');
